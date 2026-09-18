@@ -1,6 +1,24 @@
 ---
 import Layout from '../components/Layout.astro';
 import { url } from '../utils';
+
+const work = [
+  {
+    name: 'Reflect Orbital',
+    logo: '/logos/reflect_orbital.png',
+    href: 'https://www.reflectorbital.com',
+    site: 'reflectorbital.com',
+    body:
+      'Supported a successful $20M Series A financing led by Lux Capital, with ' +
+      'participation from Sequoia Capital and Starship Ventures, through ' +
+      'fundraising strategy, financial modeling, data room review, and ' +
+      'investor process support.',
+  },
+  {
+    name: 'Stealth',
+    logo: '/logos/stealth.svg',
+  },
+];
 ---
 
 <Layout
@@ -15,55 +33,159 @@ import { url } from '../utils';
     </div>
   </section>
 
-  <section class="section placeholder">
-    <div class="container measure reveal">
-      <div class="placeholder-card">
-        <img
-          src={url('/logos/altiplano_navy_llama_cutout.png')}
-          alt=""
-          width="64"
-          height="64"
-          loading="lazy"
-          decoding="async"
-        />
-        <p class="placeholder-text">Section coming soon.</p>
-        <p class="placeholder-sub">
-          We're preparing a selection of engagements across energy, climate,
-          and deep tech to share here.
-        </p>
-        <a class="btn btn--ghost" href={url('/contact')}>Work with us</a>
+  <section class="section work">
+    <div class="container">
+      <div class="work-grid">
+        {work.map((c) =>
+          c.href ? (
+            <a
+              class="work-card reveal"
+              href={c.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="work-logo">
+                <img src={url(c.logo)} alt={`${c.name} logo`} loading="lazy" decoding="async" />
+              </span>
+              <h2 class="work-name">{c.name}</h2>
+              {c.body && <p class="work-body">{c.body}</p>}
+              <span class="work-site">{c.site}</span>
+              <span class="work-rule" aria-hidden="true"></span>
+            </a>
+          ) : (
+            <article class="work-card reveal">
+              <span class="work-logo">
+                <img src={url(c.logo)} alt={`${c.name} logo`} loading="lazy" decoding="async" />
+              </span>
+              <h2 class="work-name">{c.name}</h2>
+              <span class="work-rule" aria-hidden="true"></span>
+            </article>
+          )
+        )}
+
+        <article class="work-card work-card--next reveal">
+          <span class="work-logo">
+            <img
+              src={url('/logos/altiplano_navy_llama_cutout.png')}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
+          <h2 class="work-name">More coming soon</h2>
+          <p class="work-body">
+            We're preparing a selection of engagements across energy, climate,
+            and deep tech to share here.
+          </p>
+          <a class="btn btn--ghost btn--sm" href={url('/contact')}>Work with us</a>
+        </article>
       </div>
     </div>
   </section>
 </Layout>
 
 <style>
-  .placeholder-card {
-    text-align: center;
+  /* Cards keep one fixed size and wrap: three across at the container's max
+     width, then two, then one as the viewport narrows. 338px is
+     (1072px content - 2 gaps) / 3, so a full row of three meets both edges. */
+  .work-grid {
+    --card-w: 338px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space);
+    align-items: stretch;
+  }
+
+  .work-card {
+    flex: 0 0 auto;
+    width: var(--card-w);
+    /* Below the card's own width (small phones) it fills the gutters. */
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    /* Uniform height whether they sit in a row or stack. Set to the tallest
+       card's natural height, so nothing is padded out with dead space. */
+    min-height: 20.5rem;
     background: #fff;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: clamp(2.5rem, 7vw, 5rem) clamp(1.5rem, 5vw, 4rem);
-  }
-
-  .placeholder-card img {
-    height: 56px;
-    width: auto;
-    margin: 0 auto 1.5rem;
-    opacity: 0.9;
-  }
-
-  .placeholder-text {
-    font-size: calc(clamp(1.3rem, 1.1rem + 1vw, 1.7rem) * var(--text-scale));
-    font-weight: 600;
+    padding: clamp(1.5rem, 2.5vw, 2rem);
     color: var(--navy);
-    margin: 0 auto 0.75rem;
+    transition: transform 0.3s var(--ease), border-color 0.3s var(--ease),
+      box-shadow 0.3s var(--ease);
+  }
+
+  a.work-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(189, 135, 107, 0.5);
+    box-shadow: 0 18px 40px -24px rgba(0, 20, 33, 0.35);
+    color: var(--navy);
+  }
+
+  /* Fixed lockup height so logos of any proportion share one baseline. */
+  .work-logo {
+    display: flex;
+    align-items: center;
+    height: 46px;
+    margin-bottom: 0.4rem;
+  }
+
+  .work-logo img {
+    max-height: 100%;
+    max-width: 70%;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .work-name {
+    font-size: calc(1.18rem * var(--text-scale));
+    font-weight: 600;
     letter-spacing: -0.01em;
   }
 
-  .placeholder-sub {
-    color: rgba(0, 20, 33, 0.62);
-    margin: 0 auto 2rem;
-    max-width: 44ch;
+  .work-body {
+    font-size: calc(0.98rem * var(--text-scale));
+    line-height: 1.6;
+    color: rgba(0, 20, 33, 0.66);
+    margin: 0;
+  }
+
+  .work-site {
+    padding-top: 0.3rem;
+    font-size: calc(0.85rem * var(--text-scale));
+    letter-spacing: 0.02em;
+    color: var(--clay);
+  }
+
+  .work-rule {
+    margin-top: 0.4rem;
+    height: 2px;
+    width: 28px;
+    background: var(--clay);
+    border-radius: 2px;
+    transition: width 0.3s var(--ease);
+  }
+
+  a.work-card:hover .work-rule {
+    width: 48px;
+  }
+
+  .work-card--next .btn {
+    margin-top: 0.4rem;
+    align-self: flex-start;
+  }
+
+  .btn--sm {
+    padding: 0.7rem 1.1rem;
+    font-size: calc(0.88rem * var(--text-scale));
+  }
+
+  /* Below two-across, a fixed 338px card would leave a wide empty margin,
+     so the single column spans the gutters instead. Height stays uniform. */
+  @media (max-width: 772px) {
+    .work-card {
+      width: 100%;
+    }
   }
 </style>
