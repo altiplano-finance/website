@@ -15,7 +15,7 @@ Premium, minimal, institutional design oriented around climate & energy finance.
 ```
 public/                 # static assets (served from site root)
   brand/                # brand guidelines
-  images/               # mountain_wide.png (hero)
+  images/               # mountain_linkedin_bckg_a2.png (hero)
   logos/                # logo + favicon marks
 src/
   components/
